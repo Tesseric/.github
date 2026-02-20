@@ -282,26 +282,24 @@ jobs:
             DOWNLOAD_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/${FILENAME}"
           fi
 
-          # Generate cask file
-          CASK_CONTENT="cask \"${CASK_NAME}\" do
-  version \"${VERSION}\"
-  sha256 \"${SHA256}\"
-
-  url \"${DOWNLOAD_URL}\"
-  name \"${APP_NAME}\"
-  desc \"${CASK_DESC}\"
-  homepage \"https://github.com/${GITHUB_REPOSITORY}\"
-
-  app \"${APP_NAME}.app\"
-end
-"
-
           # Clone tap repo and update cask
           git clone "https://x-access-token:${HOMEBREW_TAP_TOKEN}@github.com/${TAP_REPO}.git" tap-repo
           cd tap-repo
 
           mkdir -p Casks
-          echo "$CASK_CONTENT" > "Casks/${CASK_NAME}.rb"
+          cat > "Casks/${CASK_NAME}.rb" << CASKEOF
+          cask "${CASK_NAME}" do
+            version "${VERSION}"
+            sha256 "${SHA256}"
+
+            url "${DOWNLOAD_URL}"
+            name "${APP_NAME}"
+            desc "${CASK_DESC}"
+            homepage "https://github.com/${GITHUB_REPOSITORY}"
+
+            app "${APP_NAME}.app"
+          end
+          CASKEOF
 
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
