@@ -94,6 +94,9 @@ jobs:
           name: ${{ inputs.artifact-name }}
           path: artifact
 
+      - name: Fix executable permissions
+        run: chmod +x "artifact/${{ inputs.app-bundle-path }}/Contents/MacOS/"*
+
       - name: Extract version from tag
         id: version
         run: |
